@@ -60,3 +60,12 @@ The following configurations are already managed this way:
 - Always commit configuration file changes to this repository
 - Test that symlinks work correctly after modifications
 - Keep setup.zsh up to date with any new configuration locations
+
+## Notes
+
+### XWayland HiDPI (Hyprland)
+
+XWayland apps (Steam, VRoid Studio via Proton) were blurry because Hyprland upscaled them from 1x. Now `xwayland.force_zero_scaling = true` makes them render at native resolution, and each app brings its UI size back:
+- Steam and other X11 apps: `Xft.dpi: 144` (1.5x), set by `xrdb` in the Hyprland autostart. `STEAM_FORCE_DESKTOPUI_SCALING` alone had no effect.
+- VRoid Studio: `<UIScaling>150</UIScaling>` in its `editoroption.xml` inside the Proton prefix (not managed here; also settable from VRoid's settings). VRoid rewrites this file on exit, so edit it only while VRoid is closed.
+- Side effect: on eDP-1 (scale 1.6) X11 apps are slightly smaller than native Wayland apps, since only one DPI applies.

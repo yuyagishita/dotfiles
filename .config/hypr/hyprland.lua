@@ -39,6 +39,9 @@ hl.on("hyprland.start", function()
     -- Clipboard
     hl.exec_cmd("wl-paste --type text --watch cliphist -max-items 200 store")  -- Stores only text data
     hl.exec_cmd("wl-paste --type image --watch cliphist -max-items 200 store") -- Stores only image data
+
+    -- XWayland アプリ (Steam など) の DPI。force_zero_scaling で等倍描画になる分を 1.5 倍に戻す
+    hl.exec_cmd("echo 'Xft.dpi: 144' | xrdb -merge")
 end)
 
 -----------------------------
@@ -108,6 +111,12 @@ hl.config({
     misc = {
         force_default_wallpaper = -1,
         disable_hyprland_logo   = false,
+    },
+
+    -- XWayland アプリを引き伸ばさず実解像度で描かせる (ぼやけ対策)。
+    -- UI の大きさはアプリ側で戻す: Steam は Xft.dpi (AUTOSTART)、VRoid Studio はアプリ内の UI 倍率 150%
+    xwayland = {
+        force_zero_scaling = true,
     },
 })
 
