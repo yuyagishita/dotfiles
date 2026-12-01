@@ -40,14 +40,14 @@ bindkey '^g' fzf-ghq
 # aliases
 # ls
 alias la='ls -aF --color=auto'
-alias lla='ls -alF --color=auto'
+alias lla='ls -alFtr --color=auto'
 alias lal='ls -alF --color=auto'
 alias ls='ls --color=auto'
 alias ll='ls -l --color=auto'
 alias l.='ls -d .[a-zA-Z]* --color=auto'
 if type exa > /dev/null; then
   alias la='exa -aF --icons'
-  alias lla='exa -alF --icons'
+  alias lla='exa -alF --icons --sort=modified'
   alias lal='exa -alF --icons'
   alias ls='exa --icons'
   alias ll='exa -l --icons'
