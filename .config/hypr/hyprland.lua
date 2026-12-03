@@ -111,6 +111,9 @@ hl.config({
     misc = {
         force_default_wallpaper = -1,
         disable_hyprland_logo   = false,
+        -- 画面だけ消したとき (Super+Shift+M / hypridle) にキーやマウスで戻す
+        key_press_enables_dpms  = true,
+        mouse_move_enables_dpms = true,
     },
 
     -- XWayland アプリを引き伸ばさず実解像度で描かせる (ぼやけ対策)。
@@ -191,6 +194,13 @@ hl.bind(mainMod .. " + T",         hl.dsp.layout("togglesplit")) -- dwindle
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind(mainMod .. " + Escape",    hl.dsp.exec_cmd("hyprlock"))
+
+-- 全モニターの画面だけ消す (スリープ・ロックはしない)。キーかマウスで戻る。
+-- すぐ消すと押したキーを離した入力で戻ってしまうので、少し待ってから消す
+local function screenOff()
+    hl.timer(function() hl.dispatch(hl.dsp.dpms({ action = "off" })) end, { timeout = 700, type = "oneshot" })
+end
+hl.bind(mainMod .. " + SHIFT + M", screenOff)
 
 -- Move focus / window with mainMod + arrow keys or hjkl
 local directions = {
