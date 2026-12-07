@@ -4,8 +4,6 @@
 [core]
 #  excludesfile = /Users/yu.yagishita/.gitignore_global
   editor = nvim
-[includeIf "gitdir:~/work/git/"]
-#  path = ~/.gitconfig_company
 [transfer]
   fsckObjects = true
 [push]
@@ -65,3 +63,6 @@
   root = ~/ghq
 [init]
 	defaultBranch = main
+[include]
+	# machine-specific or work settings, kept out of this repository
+	path = ~/.gitconfig.local
