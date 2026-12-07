@@ -287,6 +287,16 @@ hl.window_rule({
     idle_inhibit = "fullscreen",
 })
 
+-- Workspace 9 is for recording: OBS opens there and keeps the screen on while it is open.
+-- dpms-off-unless-fullscreen.sh also skips turning the screen off while workspace 9 is visible.
+hl.window_rule({
+    name  = "obs-recording-workspace",
+    match = { class = "^(com\\.obsproject\\.Studio|obs)$" },
+
+    workspace    = "9",
+    idle_inhibit = "always",
+})
+
 -- Ignore maximize requests from apps.
 hl.window_rule({
     name  = "suppress-maximize-events",

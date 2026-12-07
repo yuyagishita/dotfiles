@@ -2,6 +2,17 @@
 
 新しいものを上に足す。
 
+## 2026-12-07 ワークスペース9を撮影用にする（Hyprland）
+
+依頼：OBS がワークスペース9に開くようにし、撮影中は時間で画面を暗くしない・消さない。
+- OBS のクラス名は `com.obsproject.Studio`（`hyprctl clients` で確認、obs-studio 33.0.1）。`hyprland.lua` に window rule `obs-recording-workspace` を追加：`com.obsproject.Studio` か `obs` を `workspace = "9"`・`idle_inhibit = "always"` にする
+- 保険として `dpms-off-unless-fullscreen.sh` も変えた：ワークスペース9が見えているとき、または OBS が開いているときは画面を消さない
+- 起動中の OBS をワークスペース5から9へ、フォーカスを動かさずに移した（Lua 設定なので `movetoworkspacesilent` は通らず、`hl.dsp.window.move({ workspace = 9, follow = false, window = "address:…" })` を使った）。reload 後、OBS は `inhibitingIdle: true`
+- Super+9 は `for i = 1, 10` のバインドのままで、`hyprctl binds` でも focus に割り当たっている。キーバインドは変えていない
+- `hyprctl reload` は ok、`configerrors` は空。スクリプトは画面を消す行を echo にした写しと、条件を入れ替えたテストで確かめた（OBS あり → 消さない、なし → 消す、ws9 が見えている → 消さない）。本物の 10 分無操作ではまだ確かめていない
+- 新しく起動した OBS が9に開くかは、まだ確かめていない（今の OBS は手で移しただけ）
+- コミットはローカルだけで、push していない
+
 ## 2026-12-07 .gitconfig から会社の情報を消す
 
 依頼：公開している `.gitconfig` から会社名の入ったパスと会社のメールを消す。
