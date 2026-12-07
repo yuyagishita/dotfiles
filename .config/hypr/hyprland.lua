@@ -117,7 +117,7 @@ hl.config({
     },
 
     -- XWayland アプリを引き伸ばさず実解像度で描かせる (ぼやけ対策)。
-    -- UI の大きさはアプリ側で戻す: Steam は Xft.dpi (AUTOSTART)、VRoid Studio はアプリ内の UI 倍率 150%
+    -- UI の大きさはアプリ側で戻す: Steam は Xft.dpi (AUTOSTART)、アバターのアプリはアプリ内の UI 倍率 150%
     xwayland = {
         force_zero_scaling = true,
     },
