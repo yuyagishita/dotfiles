@@ -148,6 +148,8 @@ hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "a
 
 hl.workspace_rule({ workspace = "1", monitor = outputPrimary })
 hl.workspace_rule({ workspace = "2", monitor = outputSecondary })
+-- OBS opens on 5 (see the obs-recording window rule); keep it on the ThinkPad's built-in display
+hl.workspace_rule({ workspace = "5", monitor = outputSecondary })
 
 -------------
 --- INPUT ---

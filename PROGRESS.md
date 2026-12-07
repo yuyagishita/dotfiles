@@ -2,6 +2,15 @@
 
 新しいものを上に足す。
 
+## 2026-12-07 ワークスペース5（OBS）を内蔵ディスプレイに固定
+
+依頼：OBS はいつも ThinkPad 本体の画面に出す。
+- 内蔵ディスプレイは `eDP-1`（`outputSecondary`）、外部は `DP-2`（LG 4K）。OBS の window rule で monitor を指定するより、workspace のルールで5を固定する方が確実（OBS は5に開くので、5がどこにあっても内蔵側）なので、`hl.workspace_rule({ workspace = "5", monitor = outputSecondary })` を足した。1・2 のルールは変えていない
+- 起動中の OBS は5ごと DP-2 → eDP-1 に移した：`hl.dsp.workspace.move({ workspace = 5, monitor = "eDP-1" })`。前後でフォーカス（firefox）と各モニタに出ているワークスペース（DP-2=1、eDP-1=2）は変わらなかった。OBS は `inhibitingIdle: true` のまま
+- ワークスペース9はルールがなく、今は存在しない（空）。Super+9 を押したとき、フォーカスのあるモニタに作られる
+- `hyprctl reload` は ok、`configerrors` は空。外部モニタを外した状態・つなぎ直した状態ではまだ確かめていない
+- コミットはローカルだけで、push していない
+
 ## 2026-12-07 OBS はワークスペース5に開く（撮影用の9から外す）
 
 直し：ワークスペース9は OBS の画面キャプチャが映す画面（Chromium で資料を出す）なので、OBS 自体が9にあると自分を映してしまう。
