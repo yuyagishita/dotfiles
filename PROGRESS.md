@@ -2,6 +2,15 @@
 
 新しいものを上に足す。
 
+## 2026-12-07 OBS はワークスペース5に開く（撮影用の9から外す）
+
+直し：ワークスペース9は OBS の画面キャプチャが映す画面（Chromium で資料を出す）なので、OBS 自体が9にあると自分を映してしまう。
+- window rule を `obs-recording` に改名し、OBS を `workspace = "5"` に開くようにした。`idle_inhibit = "always"` はそのまま
+- `dpms-off-unless-fullscreen.sh`（ws9 が見えている・OBS があるときは消さない）は変えていない
+- 起動中の OBS を 9→5 へ、フォーカスを動かさずに戻した。`inhibitingIdle: true` のまま
+- `hyprctl reload` は ok、`configerrors` は空。新しく起動した OBS が5に開くかは、まだ確かめていない
+- コミットはローカルだけで、push していない
+
 ## 2026-12-07 ワークスペース9を撮影用にする（Hyprland）
 
 依頼：OBS がワークスペース9に開くようにし、撮影中は時間で画面を暗くしない・消さない。
