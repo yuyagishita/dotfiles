@@ -2,6 +2,14 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 ws9 を外部モニタに固定・push と履歴の書き換えの前の確認
+
+- ws9 を外部モニタ（`outputPrimary` = DP-2）に固定した（`c191ae7`、ローカル）。reload は ok、`configerrors` は空。`hyprctl workspacerules` で 9→DP-2、5→eDP-1 のまま、今の ws9 は DP-2 にある
+- 未 push の 4 コミット（`68709ae`〜`c191ae7`）のメッセージと差分を grep：活動が分かる語・会社名・メール・個人のパスは無し。「撮影用」「OBS」だけ（一般的な書き方として許されている範囲）
+- 今の追跡ファイルを grep：前から公開済みのものが見つかった。個人のパス（Linux のホームのフルパス：`.zprofile`・`.zshrc`・`bin/backup-obsidian.sh`・`.config/hyprpanel/config.json`、Mac のホームのフルパス：`macos/.zprofile`・nvim の 2 ファイル・`.gitconfig` のコメント）、`.gitconfig` の `[user] email`（個人の gmail。全コミットの作者欄にも入っている）、アプリの名前（`CLAUDE.md`・`hyprland.lua` のコメント）。直すと動きが変わるもの・範囲が広いものがあるので、まだ直していない
+- force push の影響：PUBLIC、fork 0、開いている PR 0、タグ無し、ブランチは main だけ。ただし Mac にも clone がありそう（このリポジトリは Mac でも使う）
+- push も force push もまだしていない。オーナーの確認待ち
+
 ## 2026-12-07 ワークスペース5（OBS）を内蔵ディスプレイに固定
 
 依頼：OBS はいつも ThinkPad 本体の画面に出す。
