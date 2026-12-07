@@ -150,6 +150,8 @@ hl.workspace_rule({ workspace = "1", monitor = outputPrimary })
 hl.workspace_rule({ workspace = "2", monitor = outputSecondary })
 -- OBS opens on 5 (see the obs-recording window rule); keep it on the ThinkPad's built-in display
 hl.workspace_rule({ workspace = "5", monitor = outputSecondary })
+-- 9 is the screen OBS captures; keep it on the external monitor
+hl.workspace_rule({ workspace = "9", monitor = outputPrimary })
 
 -------------
 --- INPUT ---
