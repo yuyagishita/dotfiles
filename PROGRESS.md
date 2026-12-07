@@ -2,6 +2,16 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 push と履歴から会社のパスを消す（force push）
+
+オーナーが push・force push を許可（Discord 経由）。
+- コメントのアプリ名を一般的な言い方に直した（`CLAUDE.md` と `hyprland.lua` のコメントだけ。ルールは触っていない。reload ok・`configerrors` 空）。ホームのパスとメールはそのまま
+- 履歴の書き換え：会社名は `.gitconfig`（includeIf のパス）と `macos/.zshrc`（会社の org の PATH とコメント）の 2 ファイルに入っていた。git-filter-repo が入っていないので `git filter-branch --index-filter` で、この 2 ファイルの会社名を `work` に置き換えた（main の 196 コミット）。今の作業ツリーの中身は変わらない（HEAD の tree が書き換え前と同じ）
+- コミットしていない `.gitconfig` の gh credential の変更は stash で守り、終わってから戻した
+- `--force-with-lease` で push：`e95b907...f84e69d`。この節より前に書いたコミットのハッシュは、書き換えで全部変わっている
+- GitHub から clone し直して、全履歴に会社名が 0 件なのを確かめた。ただし古いコミット（`b053b68` など）は、ハッシュを直接指定すると GitHub の API でまだ見られる。完全に消すには GitHub サポートへの依頼が要る
+- Mac の clone は、作業を退避してから `git fetch && git reset --hard origin/main` が要る（オーナーに伝える）
+
 ## 2026-12-08 ws9 を外部モニタに固定・push と履歴の書き換えの前の確認
 
 - ws9 を外部モニタ（`outputPrimary` = DP-2）に固定した（`c191ae7`、ローカル）。reload は ok、`configerrors` は空。`hyprctl workspacerules` で 9→DP-2、5→eDP-1 のまま、今の ws9 は DP-2 にある
