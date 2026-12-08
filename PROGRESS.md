@@ -2,6 +2,14 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 push（dotfiles・dotfiles-private）
+
+オーナーが push を許可（force push はしない）。
+- dotfiles：`git fetch` で origin は先に進んでいなかった（ローカルが 9 コミット先）。push する前に差分を grep し、秘密の値が無いのを確かめた。`203e61e..1da0b0d` を push
+- dotfiles-private：`gh repo view` で visibility が PRIVATE なのを確かめ、`f84eff2..3610712` を push
+- `.gitconfig` のコミットしていない変更（gh の credential helper）はそのまま残した
+- この記録のコミットも、続けて push する
+
 ## 2026-12-08 OBS は録画中だけ画面を消さない（(a)）
 
 オーナーの判断：(a) にする。OBS は録画しているあいだだけ画面を消さず、開いているだけなら消す。(b)（ブラウザの動画でも消す）はしない。
