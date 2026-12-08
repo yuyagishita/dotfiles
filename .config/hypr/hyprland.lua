@@ -292,15 +292,14 @@ hl.window_rule({
     idle_inhibit = "fullscreen",
 })
 
--- Workspace 9 is what OBS captures for recording, so OBS itself opens on 5 (not 9, or it would capture itself)
--- and keeps the screen on while it is open.
--- dpms-off-unless-fullscreen.sh also skips turning the screen off while workspace 9 is visible or OBS is open.
+-- Workspace 9 is what OBS captures for recording, so OBS itself opens on 5 (not 9, or it would capture itself).
+-- No idle_inhibit: an open but idle OBS lets the screen turn off. dpms-off-unless-fullscreen.sh keeps it on
+-- while OBS is recording (and while workspace 9 is visible).
 hl.window_rule({
     name  = "obs-recording",
     match = { class = "^(com\\.obsproject\\.Studio|obs)$" },
 
-    workspace    = "5",
-    idle_inhibit = "always",
+    workspace = "5",
 })
 
 -- When OBS opens and workspace 9 is empty, open Chromium there (silent) so the capture shows something.
