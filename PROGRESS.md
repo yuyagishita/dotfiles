@@ -2,6 +2,14 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 ws9 を空でも残す・画面の選択を覚えさせる
+
+依頼：撮影用 ws9 の取り込みの設定を毎回やらずに済むようにする。
+- ws9 のルールに `persistent = true` を足した。reload ok・`configerrors` 空。`hyprctl workspacerules` で 9: DP-2・persistent: true
+- `.config/hypr/xdph.conf` を足した（`screencopy { allow_token_by_default = true }`）。書き方は wiki（hypr-ecosystem/user/xdg-desktop-portal-hyprland）で確かめ、xdph 1.5.0 のバイナリにもこのキーがある。`~/.config/hypr` はディレクトリごとリンクなので setup.zsh の変更は不要
+- OBS が起動中なので portal は再起動していない。効くのは portal の次の起動（再ログインなど）から。そのあと OBS で一度画面を選び直し、「Allow restore token」にチェックが入った状態で許可すると、次からは選択画面が出なくなるはず（未確認）
+- コミットはローカルだけ。push していない
+
 ## 2026-12-08 push と履歴から会社のパスを消す（force push）
 
 オーナーが push・force push を許可（Discord 経由）。
