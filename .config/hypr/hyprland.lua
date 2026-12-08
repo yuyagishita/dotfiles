@@ -31,6 +31,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("fcitx5")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("firefox", { workspace = "1 silent" })
+    hl.exec_cmd("chromium", { workspace = "9 silent" }) -- 撮影用 ws9 を空にしない
     hl.exec_cmd("nm-applet &")
 
     -- screensharing

@@ -2,6 +2,16 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 ログインしたとき ws9 に Chrome を開く
+
+オーナーの指示：再起動のあと ws9 が空で、OBS が ws9 を映しているか確かめられなかったので、ログインしたとき ws9 に Chrome を開く。
+- 入っているのは Chromium だけ（`/usr/bin/chromium`。`google-chrome` は無い）
+- `hyprland.lua` の `hyprland.start` に `hl.exec_cmd("chromium", { workspace = "9 silent" })` を足した（Lua 設定での exec-once ＋ `[workspace 9 silent]`。firefox の行と同じ書き方）。hypr の設定は Linux だけなので Mac には影響しない
+- `hyprctl reload` は ok、`configerrors` は空
+- 今のセッションでは `hyprctl dispatch 'hl.dsp.exec_cmd("chromium", { workspace = "9 silent" })'` で開いた。Chromium は ws9 に開き、フォーカスは ws1（firefox）のまま。ほかの窓は動いていない
+- 次にログインしたときに ws9 に開くか、OBS が ws9 の Chromium を映しているかは、まだ見ていない
+- コミットはローカルだけ。push していない
+
 ## 2026-12-08 PC の再起動のあとの確認（ws9・xdph のログ）
 
 オーナーが PC を再起動した（19:51 起動）。窓は動かしていない。
