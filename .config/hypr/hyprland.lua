@@ -31,7 +31,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("fcitx5")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("firefox", { workspace = "1 silent" })
-    hl.exec_cmd("chromium", { workspace = "9 silent" }) -- 撮影用 ws9 を空にしない
     hl.exec_cmd("nm-applet &")
 
     -- screensharing
@@ -303,6 +302,19 @@ hl.window_rule({
     workspace    = "5",
     idle_inhibit = "always",
 })
+
+-- When OBS opens and workspace 9 is empty, open Chromium there (silent) so the capture shows something.
+-- Own profile = own process: a new window of an already running Chromium ignores the exec workspace
+-- (Hyprland matches it by PID) and opens on the focused workspace instead.
+local ws9FilledAt = 0
+hl.on("window.open", function(w)
+    if w.class ~= "com.obsproject.Studio" and w.class ~= "obs" then return end
+    local ws = hl.get_workspace(9)
+    if (ws and ws.windows > 0) or os.time() - ws9FilledAt < 15 then return end -- OBS may open several windows
+    ws9FilledAt = os.time()
+    hl.exec_cmd("chromium --user-data-dir=$HOME/.local/state/chromium-ws9 --no-first-run --no-default-browser-check --password-store=basic",
+        { workspace = "9 silent" })
+end)
 
 -- Ignore maximize requests from apps.
 hl.window_rule({

@@ -2,6 +2,18 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 ws9 の Chromium をログインのときではなく OBS の起動のときに開く
+
+オーナーの指示：ws9 に Chromium を開くのを、OBS を起動したときにする。
+- OBS の起動のしかた：ランチャー（`com.obsproject.Studio.desktop`、`Exec=obs`）と yagira の `tools/ytready`（`hl.dsp.exec_cmd("[workspace 5 silent] obs")`）。どちらも Hyprland の子として起動する（今の OBS も親は Hyprland）。`obsctl` は OBS を起動しない
+- やり方：ラッパーや .desktop の上書きでは片方しか拾えない。そこで `hyprland.lua` で `hl.on("window.open")` を使うことにした（Hyprland 0.57.2 のソースでイベント名を確かめた）。OBS の窓（`com.obsproject.Studio`／`obs`）が開いたとき、ws9 の窓が 0 なら Chromium を `workspace = "9 silent"` で開く。OBS は窓を何枚か開くことがあるので、15 秒は2度目を開かない
+- Chromium は別のプロフィール（`--user-data-dir=$HOME/.local/state/chromium-ws9`、`--no-first-run --no-default-browser-check --password-store=basic`）で開く。理由：いつもの Chromium が起動していると、新しい窓は exec の workspace の指定（Hyprland は PID で見る）が効かず、今の ws に開いてフォーカスも取る。実際に試して ws1 に開いたので、その窓は閉じてフォーカスを firefox に戻した
+- 試し方：今の OBS は止められないので、一時的に条件をテスト用の窓（`wezterm --class ws9probe`、ws18 に silent）と ws19 に書き換えて reload した。空の ws19 → 別の PID の Chromium が ws19 に開いた（いつもの Chromium は起動中）。ws19 に窓があるとき → 開かなかった。テスト用の窓と Chromium は閉じ、設定を元に戻した
+- ログインのときの `hl.exec_cmd("chromium", { workspace = "9 silent" })` は外した。`hyprctl reload` は ok、`configerrors` は空。ws9 には前に開いた Chromium（いつものプロフィール）がそのまま残っている
+- 本物の OBS の起動で開くかは、まだ見ていない（次に OBS を起動したとき。ws9 が空のときだけ開く）
+- ytready は ws9 に映すページを開くとき、自分で開いたのではない窓を別の ws に寄せる。なので、ここで開いた Chromium もそのとき寄せられる（閉じられはしない）
+- コミットはローカルだけ。push していない
+
 ## 2026-12-08 ログインしたとき ws9 に Chrome を開く
 
 オーナーの指示：再起動のあと ws9 が空で、OBS が ws9 を映しているか確かめられなかったので、ログインしたとき ws9 に Chrome を開く。
