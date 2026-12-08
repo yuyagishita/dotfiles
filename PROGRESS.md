@@ -2,6 +2,14 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 再起動後も GDM に指紋の表示が出た原因（入れていなかった）
+
+オーナーから：再起動（20:31）したら、GDM のログイン画面にまだ指紋の表示が出た。
+- `bin/install-etc.zsh install` はまだ実行されていなかった：`status` は3つとも differs、`/etc/pam.d/system-auth` には指紋の行が残っている（日付も元のまま）、`.bak-日時` は無い。`/etc/dconf/db/gdm.d` も `/etc/dconf/profile/gdm` も無く、dconf の db は ibus だけ
+- 指紋の表示の出どころ：今回も GDM のパスワードの経路（`gdm-password`）からログインしていて（パスワードでキーリングも開いた）、それが始まったのと同時に fprintd が起動していた。`gdm-password` が読む `system-auth` の指紋の行が、指紋を聞いている。もう一つ、GDM の `enable-fingerprint-authentication` が元のまま true で、指紋が登録されているので、GDM は指紋専用の経路（`/usr/lib/pam.d/gdm-fingerprint`）も使える。用意した3つのファイルで両方とも止まる
+- リポジトリは直していない（足りないものは無い）。オーナーが `~/ghq/github.com/yuyagishita/dotfiles/bin/install-etc.zsh install` を実行し（ファイルごとに y で答える。最後に `dconf update` も走る）、ログアウトして GDM を確かめる
+- 登録した指紋は消していない
+
 ## 2026-12-08 push（dotfiles・dotfiles-private）
 
 オーナーが push を許可（force push はしない）。
