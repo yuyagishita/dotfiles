@@ -2,6 +2,16 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 xdph のログをその場で journal に出す
+
+依頼（yagira の調べから）：xdg-desktop-portal-hyprland のログがまとめてしか書かれず、OBS が起動し直したあとの肝心な所の手前で切れるので、その場で書かれるようにする。
+- 原因：xdph v1.5.0 のソース（`src/helpers/Log.hpp`）はログを `std::cout << ... << "\n"` で書き、flush しない。journal（パイプ）宛てでは stdout がブロック単位のバッファになる。今までの journal も、たくさんの行が同じ時刻にまとめて入っていた
+- `.config/systemd/user/xdg-desktop-portal-hyprland.service.d/override.conf` を足し、`setup.zsh`（Linux のみ）でリンクする。中身は `ExecStart=` を空にしてから `ExecStart=/usr/bin/stdbuf -oL /usr/lib/xdg-desktop-portal-hyprland`（Type=dbus は ExecStart が1つだけなので空にする必要がある。systemd.service(5) で確認）。journal の名前が `stdbuf` になったので `SyslogIdentifier=xdg-desktop-portal-hyprland` も入れた
+- `systemctl --user cat` で override が読まれていること、動いている portal に `LD_PRELOAD=libstdbuf.so`・`_STDBUF_O=L` が付いていることを確かめた。再起動直後の起動ログが、その時刻（ミリ秒ちがい）で `journalctl --user -u xdg-desktop-portal-hyprland` に出た
+- OBS は起動中だった。websocket の `GetRecordStatus` で録画していないことを確かめてから portal を2回再起動した。録画は始めていない。再起動後も OBS の『画面（workspace 9）』は `videoActive: true` と返すが、中身が映り続けているかは見ていない。おかしければ OBS を起動し直す
+- OBS を起動し直したときのログ（workspace を返すところ）は、まだ見ていない
+- コミットはローカルだけ。push していない
+
 ## 2026-12-08 画面共有の選択画面を出さずに ws9 を返す
 
 オーナーの指示（Chief of Staff 経由）：OBS の画面の取り込みは、選択画面を出さずに最初から自動にしてよい。

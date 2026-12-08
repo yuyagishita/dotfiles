@@ -42,6 +42,7 @@ The following configurations are already managed this way:
 - `.config/nvim/` - Neovim (`init.lua`, `lazy-lock.json`, `lua/` linked individually)
 - `.config/gh/config.yml`, `.config/herdr/config.toml` - linked as files (their directories hold secrets or runtime state)
 - Shell configurations (`.zshrc`, `.zprofile`, `.zshenv`) and `.gitconfig`
+- `.config/systemd/user/xdg-desktop-portal-hyprland.service.d/override.conf` - line-buffers the portal log (Linux only)
 - `bin/backup-obsidian.sh` - used by the `obsidian-backup` systemd user service
 - `bin/pkg-sync.zsh` - Compares installed Arch packages with the lists in `arch/`
 - Desktop application files in `.local/share/applications/`

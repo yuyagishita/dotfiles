@@ -75,6 +75,10 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
     mkdir -p "$HOME/bin"
     create_symlink "$DOTFILES_DIR/bin/backup-obsidian.sh" "$HOME/bin/backup-obsidian.sh"
 
+    echo "\n${fg[cyan]}Setting up systemd user units...${reset_color}"
+    mkdir -p "$HOME/.config/systemd/user/xdg-desktop-portal-hyprland.service.d"
+    create_symlink "$DOTFILES_DIR/.config/systemd/user/xdg-desktop-portal-hyprland.service.d/override.conf" "$HOME/.config/systemd/user/xdg-desktop-portal-hyprland.service.d/override.conf"
+
     echo "\n${fg[cyan]}Setting up desktop applications...${reset_color}"
     mkdir -p "$HOME/.local/share/applications"
 
