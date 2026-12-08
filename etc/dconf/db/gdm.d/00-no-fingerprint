@@ -1,0 +1,3 @@
+# Password only on the GDM login screen (no fingerprint)
+[org/gnome/login-screen]
+enable-fingerprint-authentication=false

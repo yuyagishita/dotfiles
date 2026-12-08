@@ -2,6 +2,16 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 ログインの指紋認証を OFF にする（入れるのはオーナー）
+
+オーナーの指示：ログインのときの指紋認証を OFF にし、パスワードのログインはそのまま使えるようにする。
+- 調べたこと：ログイン画面は GDM（今のセッションは `gdm-password` から）。`gdm-password` は `system-local-login` を経て `/etc/pam.d/system-auth` を読み、そこに pambase の元には無い指紋の行が足されていた（細かいことは SECURITY.local.md）。GDM 自身の指紋の設定（`org.gnome.login-screen enable-fingerprint-authentication`）も、元のまま true。登録済みの指紋は消していない
+- 直し方：`etc/pam.d/system-auth` に pambase 20260616-1 の元のファイルを置いた（今のファイルとの違いは指紋の2行だけ。`pam_unix` のパスワードはそのまま）。GDM には `etc/dconf/profile/gdm`（`system-db:gdm` を足す）と `etc/dconf/db/gdm.d/00-no-fingerprint` を置いた
+- 入れ方：`bin/install-etc.zsh` を足した。PAM の設定はユーザーが書き換えられるとまずいので、シンボリックリンクにせず root のファイルとしてコピーする。`status` は違いを出すだけ。`install` は1つずつ diff を出して聞き、元のファイルを `.bak-日時` に控えてから入れ、dconf を変えたら `dconf update` する。Mac では動かない。CLAUDE.md の一覧に足した
+- sudo が要るので、/etc にはまだ入れていない。`status` では3つとも「differs」。オーナーが実行する
+- 入れたあとの確認（未）：GDM でパスワードでログインできること、指紋を聞かれないこと
+- コミットはローカルだけ。push していない
+
 ## 2026-12-08 ws9 の Chromium をログインのときではなく OBS の起動のときに開く
 
 オーナーの指示：ws9 に Chromium を開くのを、OBS を起動したときにする。

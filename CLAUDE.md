@@ -45,6 +45,7 @@ The following configurations are already managed this way:
 - `.config/systemd/user/xdg-desktop-portal-hyprland.service.d/override.conf` - line-buffers the portal log (Linux only)
 - `bin/backup-obsidian.sh` - used by the `obsidian-backup` systemd user service
 - `bin/pkg-sync.zsh` - Compares installed Arch packages with the lists in `arch/`
+- `etc/` - System files for `/etc` (Linux only). Not symlinked: `bin/install-etc.zsh install` copies them as root-owned files (run by the owner, needs sudo)
 - Desktop application files in `.local/share/applications/`
 - `.githooks/` - Repository git hooks (secret scanning with gitleaks), enabled by `setup.zsh`
 
