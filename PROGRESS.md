@@ -2,6 +2,16 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 画面共有の選択画面を出さずに ws9 を返す
+
+オーナーの指示（Chief of Staff 経由）：OBS の画面の取り込みは、選択画面を出さずに最初から自動にしてよい。
+- `.config/hypr/scripts/share-picker-ws9.sh` を足し、`xdph.conf` の `custom_picker_binary` に指定した。出力は `[SELECTION]r/workspace:9`（`r` = restore token を許可）。書き方は xdph v1.5.0 のソース（`src/shared/ScreencopyShared.cpp` の `parsePickerSelection`）で確かめた。ws9 が候補に無いときだけ、今までどおり `hyprland-share-picker` に任せる
+- 頼んできたアプリは見分けられない：xdph はピッカーにアプリの情報を渡さない（環境変数は WAYLAND_DISPLAY・各共有リストなどだけ）。portal が受け取る appid も、OBS のようにホストで動くアプリは空（journal で確かめた）。なので、どのアプリが頼んでも ws9 を返す（オーナー了承済み）。restore token が無い・使えない他のソース（OBS の SnekStudio のウィンドウ取り込みなど）やブラウザの画面共有も ws9 になる
+- portal は PATH が `/usr/local/bin:/usr/bin` だけで、シェルを通さずに起動するので `~` は展開されない。そのためパスはホームからの絶対パスで書いた
+- 録画中でないこと（websocket の `GetRecordStatus`）を確かめてから OBS を止め、portal を再起動した。OBS は残っていた restore token で ws9 を取り込み直し、ピッカーを通らなかった。そこで OBS を止めて、シーンのファイル（`Untitled.json`）の『画面（workspace 9）』の `RestoreToken` だけを消してから起動し直した（元のファイルは作業用の一時ディレクトリに控えた）。選択画面は出ず、19 ms で source selected になり、新しい token が保存された
+- websocket の `GetSourceScreenshot` は 3840x2160 で、真っ白ではなかった（標準偏差 0.24）。DP-2 には ws1 が出ているのに ws9 の中身が写っているので、モニタ全体ではなく ws9 そのものを取り込んでいる。録画は始めていない
+- コミットはローカルだけ。push していない
+
 ## 2026-12-08 ws9 を空でも残す・画面の選択を覚えさせる
 
 依頼：撮影用 ws9 の取り込みの設定を毎回やらずに済むようにする。
