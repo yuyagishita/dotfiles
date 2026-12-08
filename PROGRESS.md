@@ -2,6 +2,15 @@
 
 新しいものを上に足す。
 
+## 2026-12-08 PC の再起動のあとの確認（ws9・xdph のログ）
+
+オーナーが PC を再起動した（19:51 起動）。窓は動かしていない。
+- ws9：再起動直後から、窓が無くても DP-2 にある。`hyprctl workspacerules` で 9: DP-2・persistent: true
+- xdph のログ：起動ログも、OBS の起動（19:53:44）のときのやりとりも、その時刻で `journalctl --user -u xdg-desktop-portal-hyprland` に出た（override の stdbuf が効いている）
+- OBS の取り込み：`restore data valid, not prompting` → `SHAREDATA returned selection 3`（xdph v1.5.0 のソースで 3 = TYPE_WORKSPACE）→ `Sharing initialized`、新しい token を送った。ピッカーは通っていない。ログには workspace 名が出ないので、permission store（`screencast`）を見た：workspace を持つ token は 3 つともすべて `'9'`（残り 1 つは SnekStudio のウィンドウ）→ ws9 に戻した
+- 取り込んだ中身が映っているか（OBS の画面）は見ていない
+- コミットはローカルだけ。push していない
+
 ## 2026-12-08 xdph のログをその場で journal に出す
 
 依頼（yagira の調べから）：xdg-desktop-portal-hyprland のログがまとめてしか書かれず、OBS が起動し直したあとの肝心な所の手前で切れるので、その場で書かれるようにする。
